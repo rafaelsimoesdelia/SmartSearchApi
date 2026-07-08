@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smart-search-api
+  labels:
+    app: smart-search-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smart-search-api
+  template:
+    metadata:
+      labels:
+        app: smart-search-api
+    spec:
+      containers:
+        - name: smart-search-api
+          image: smart-search-api:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Development
+            - name: ASPNETCORE_HTTP_PORTS
+              value: "8080"
+            - name: Integrations__MedHub__BaseUrl
+              value: https://api.medhub.facilinformatica.com.br
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 30
