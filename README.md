@@ -1,6 +1,6 @@
 # Smart Search API
 
-API pública em **ASP.NET Core** para busca inteligente na rede credenciada (MedHub), sem autenticação JWT. Parte da POC de Rede de Busca da Vivest.
+API pública em **ASP.NET Core** para busca inteligente na rede credenciada (MedHub), sem autenticação JWT. Parte da **POC de Rede de Busca**.
 
 ## Visão geral
 
@@ -126,4 +126,4 @@ curl -X POST http://localhost:5187/api/v1/medhub/smart-search \
 
 ## Licença
 
-Projeto interno — POC Vivest.
+Projeto interno — POC de Rede de Busca.
